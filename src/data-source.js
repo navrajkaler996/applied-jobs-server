@@ -1,6 +1,7 @@
 require("reflect-metadata");
 const { DataSource } = require("typeorm");
 const JobSchema = require("./entities/Job");
+const UserSchema = require("./entities/User");
 
 const AppDataSource = new DataSource({
   type: "postgres",
@@ -11,7 +12,7 @@ const AppDataSource = new DataSource({
   database: "applied_jobs_db",
   synchronize: true,
   logging: false,
-  entities: [JobSchema],
+  entities: [JobSchema, UserSchema],
 });
 
 module.exports = AppDataSource;
