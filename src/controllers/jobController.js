@@ -35,3 +35,23 @@ exports.saveJob = async (req, res) => {
     });
   }
 };
+
+exports.getJobsByUser = async (req, res) => {
+  try {
+    const { userId } = req.params;
+
+    if (!userId) {
+      return res.status(400).json({ message: "userId is required" });
+    }
+
+    const jobs = await jobRepository.find({
+      where: { userId },
+      order: { createdAt: "DESC" },
+    });
+
+    return res.status(200).json(jobs);
+  } catch (error) {
+    console.error("Error fetching jobs:", error);
+    return res.status(500).json({ message: "Internal server error" });
+  }
+};
