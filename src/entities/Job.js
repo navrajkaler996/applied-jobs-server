@@ -14,6 +14,8 @@ module.exports = new EntitySchema({
     location: { type: "varchar", nullable: true },
     jobType: { type: "varchar", nullable: true },
     userId: { type: "int", nullable: false },
+    status: { type: "varchar", nullable: false },
+    url: { type: "varchar", nullable: true },
 
     createdAt: {
       type: "timestamp",
