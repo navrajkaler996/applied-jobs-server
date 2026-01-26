@@ -5,7 +5,7 @@ const jobRepository = AppDataSource.getRepository(Job);
 
 exports.saveJob = async (req, res) => {
   try {
-    const { company, title, location, status } = req.body;
+    const { company, title, location, status, userId } = req.body;
 
     if (!company || !title) {
       return res.status(400).json({
@@ -18,6 +18,7 @@ exports.saveJob = async (req, res) => {
       company,
       location,
       jobType: "full-time",
+      userId,
     });
 
     const savedJob = await jobRepository.save(job);
